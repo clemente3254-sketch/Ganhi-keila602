@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gandhi Keila</title>
+
+    <link rel="icon" type="image/png" href="Tienda.jpeg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            background:#f5f5f5;
+            color:#333;
+        }
+
+        /* ================= MENU ================= */
+
+        .navbar{
+            width:100%;
+            background:#1a2f3b;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 50px;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .logo{
+            color:white;
+            font-size:28px;
+            font-weight:bold;
+            font-family:'Caveat', cursive;
+        }
+
+        .nav-links{
+            display:flex;
+            list-style:none;
+            gap:30px;
+        }
+
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            font-size:16px;
+            transition:.3s;
+        }
+
+        .nav-links a:hover{
+            color:#ffd369;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header{
+            width:100%;
+            position:relative;
+        }
+
+        .banner img{
+            width:100%;
+            height:450px;
+            object-fit:cover;
+            display:block;
+        }
+
+        /* ================= CONTENIDO PRINCIPAL ================= */
+
+        .main{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+            background:white;
+            margin-top:-100px;
+            border-radius:20px;
+            padding:40px;
+            position:relative;
+            box-shadow:0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .foto{
+            text-align:center;
+            margin-top:-120px;
+        }
+
+        .foto img{
+            width:180px;
+            height:180px;
+            object-fit:cover;
+            border-radius:50%;
+            border:8px solid white;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .foto p{
+            margin-top:10px;
+            font-weight:600;
+        }
+
+        .contenido{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .contenido h1{
+            font-size:35px;
+            margin-bottom:20px;
+            color:#1a2f3b;
+        }
+
+        .contenido p{
+            max-width:850px;
+            margin:auto;
+            line-height:1.8;
+            color:#555;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            display:inline-block;
+            background:#1a2f3b;
+            color:white;
+            padding:12px 30px;
+            border-radius:8px;
+            text-decoration:none;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            background:#0f1d24;
+        }
+
+        .texto{
+            text-align:center;
+            margin-top:50px;
+            font-size:32px;
+            font-weight:bold;
+            color:#1a2f3b;
+        }
+
+        /* ================= CATALOGO ================= */
+
+        .catalogo-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:25px;
+            margin-top:40px;
+        }
+
+        .producto-tarjeta{
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transition:.3s;
+        }
+
+        .producto-tarjeta:hover{
+            transform:translateY(-5px);
+        }
+
+        .producto-imagen img{
+            width:100%;
+            height:260px;
+            object-fit:cover;
+        }
+
+        .producto-info{
+            padding:15px;
+        }
+
+        .marca{
+            font-size:12px;
+            color:#777;
+            text-transform:uppercase;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        .descripcion{
+            font-size:14px;
+            margin-bottom:10px;
+            min-height:40px;
+        }
+
+        .precio{
+            font-size:18px;
+            color:#1a2f3b;
+            font-weight:bold;
+            margin-bottom:15px;
+        }
+
+        /* ================= REACCIONES ================= */
+
+        .reacciones-panel{
+            display:flex;
+            justify-content:space-around;
+            border-top:1px solid #eee;
+            padding-top:10px;
+        }
+
+        .btn-reaccion{
+            background:none;
+            border:none;
+            cursor:pointer;
+            font-size:18px;
+            transition:.2s;
+        }
+
+        .btn-reaccion:hover{
+            transform:scale(1.2);
+        }
+
+        .contador{
+            display:block;
+            font-size:12px;
+            margin-top:3px;
+        }
+
+        /* ================= CONTACTO ================= */
+
+        .seccion-contacto{
+            margin-top:70px;
+            background:#ededed;
+            padding:60px 30px;
+            border-radius:20px;
+        }
+
+        .seccion-contacto h2{
+            text-align:center;
+            margin-bottom:40px;
+            color:#1a2f3b;
+            font-size:35px;
+        }
+
+        .formulario-estilo{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        .fila-inputs{
+            display:flex;
+            gap:30px;
+            margin-bottom:30px;
+        }
+
+        .grupo-input{
+            width:100%;
+        }
+
+        .grupo-input input{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:8px;
+            outline:none;
+        }
+
+        .grupo-mensaje textarea{
+            width:100%;
+            height:180px;
+            padding:15px;
+            border:none;
+            border-radius:8px;
+            resize:none;
+            outline:none;
+        }
+
+        .contenedor-boton{
+            text-align:center;
+            margin-top:25px;
+        }
+
+        .btn-contactame{
+            background:#1a2f3b;
+            color:white;
+            border:none;
+            padding:14px 35px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+            transition:.3s;
+        }
+
+        .btn-contactame:hover{
+            background:#10202a;
+        }
+
+        .error-alerta{
+            text-align:center;
+            color:red;
+            margin-top:15px;
+            display:none;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer{
+            background:#111;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:60px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:768px){
+
+            .navbar{
+                flex-direction:column;
+                gap:15px;
+                padding:20px;
+            }
+
+            .fila-inputs{
+                flex-direction:column;
+            }
+
+            .contenido h1{
+                font-size:28px;
+            }
+
+            .main{
+                padding:25px;
+            }
+
+            .banner img{
+                height:300px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav class="navbar">
+
+        <div class="logo">Gandhi Keila</div>
+
+        <ul class="nav-links">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Acerca de mi</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="banner">
+            <img src="banner.png" alt="Banner">
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="main">
+
+        <div class="foto">
+            <img src="foto.jpg" alt="foto">
+            <p>La maestra y yo</p>
+        </div>
+
+        <div class="contenido">
+
+            <h1>Gandhi Keila Hernández Martínez</h1>
+
+            <p>🇲🇽 Apasionada de las artesanías mexicanas. 
+                Heredera del amor por lo hecho a mano gracias a mi papá, 
+                costurero de bolsas de piel. Llevo el arte y la tradición en mis raíces. 🧵✨
+            </p>
+
+            <a href="index.html" class="btn">Ver Más</a>
+
+        </div>
+
+        <div class="texto">
+            Artesanías Mexicanas
+        </div>
+
+        <!-- CATALOGO -->
+        <div class="catalogo-grid">
+
+            <!-- PRODUCTO 1 -->
+            <div class="producto-tarjeta">
+
+                <div class="producto-imagen">
+                    <img src="40.png" alt="">
+                </div>
+
+                <div class="producto-info">
+
+                    <div class="marca">Traje de Chiapaneca</div>
+
+                    <div class="descripcion">
+                        Chiapa de Corzo
+                    </div>
+
+                    <div class="precio">$20,000 MXN</div>
+
+                    <div class="reacciones-panel">
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👍
+                            <span class="contador">0</span>
+                        </button>
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👎
+                            <span class="contador">0</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCTO 2 -->
+            <div class="producto-tarjeta">
+
+                <div class="producto-imagen">
+                    <img src="41.png" alt="">
+                </div>
+
+                <div class="producto-info">
+
+                    <div class="marca">Traje Regional</div>
+
+                    <div class="descripcion">
+                        Herencia textil de Michoacán
+                    </div>
+
+                    <div class="precio">$35,000 MXN</div>
+
+                    <div class="reacciones-panel">
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👍
+                            <span class="contador">0</span>
+                        </button>
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👎
+                            <span class="contador">0</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCTO 3 -->
+            <div class="producto-tarjeta">
+
+                <div class="producto-imagen">
+                    <img src="42.png" alt="">
+                </div>
+
+                <div class="producto-info">
+
+                    <div class="marca">Chiapaneca</div>
+
+                    <div class="descripcion">
+                        Raíces tradicionales de Chiapas
+                    </div>
+
+                    <div class="precio">$14,000 MXN</div>
+
+                    <div class="reacciones-panel">
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👍
+                            <span class="contador">0</span>
+                        </button>
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👎
+                            <span class="contador">0</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCTO 4 -->
+            <div class="producto-tarjeta">
+
+                <div class="producto-imagen">
+                    <img src="43.png" alt="">
+                </div>
+
+                <div class="producto-info">
+
+                    <div class="marca">Traje regional estilizado</div>
+
+                    <div class="descripcion">
+                        Inspirado en la estética del traje de chiapaneca
+                    </div>
+
+                    <div class="precio">$13,000 MXN</div>
+
+                    <div class="reacciones-panel">
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👍
+                            <span class="contador">0</span>
+                        </button>
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👎
+                            <span class="contador">0</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCTO 5 -->
+            <div class="producto-tarjeta">
+
+                <div class="producto-imagen">
+                    <img src="44.png" alt="">
+                </div>
+
+                <div class="producto-info">
+
+                    <div class="marca">Traje de chiapaneca tradicional</div>
+
+                    <div class="descripcion">
+                        Moderna ideal para festividades y galas
+                    </div>
+
+                    <div class="precio">$14,000 MXN</div>
+
+                    <div class="reacciones-panel">
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👍
+                            <span class="contador">0</span>
+                        </button>
+
+                        <button class="btn-reaccion" onclick="votar(this)">
+                            👎
+                            <span class="contador">0</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- CONTACTO -->
+        <section class="seccion-contacto">
+
+            <h2>¡Contáctame!</h2>
+
+            <form id="formContacto" class="formulario-estilo">
+
+                <div class="fila-inputs">
+
+                    <div class="grupo-input">
+                        <input type="text" id="nombre" placeholder="Nombre">
+                    </div>
+
+                    <div class="grupo-input">
+                        <input type="email" id="correo" placeholder="Correo Electrónico">
+                    </div>
+
+                </div>
+
+                <div class="grupo-mensaje">
+                    <textarea id="mensaje" placeholder="Deja tu mensaje"></textarea>
+                </div>
+
+                <div class="contenedor-boton">
+                    <button type="submit" class="btn-contactame">
+                        Contáctame
+                    </button>
+                </div>
+
+                <p id="mensajeError" class="error-alerta">
+                    Por favor completa todos los campos.
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        Práctica hecha por Gandhi Keila Hernández Martínez | 02323629
+    </footer>
+
+    <script>
+
+        function votar(boton){
+
+            let contador = boton.querySelector('.contador');
+
+            let numero = parseInt(contador.textContent);
+
+            contador.textContent = numero + 1;
+
+        }
+
+        document.getElementById('formContacto')
+        .addEventListener('submit', function(e){
+
+            e.preventDefault();
+
+            let nombre = document.getElementById('nombre').value.trim();
+            let correo = document.getElementById('correo').value.trim();
+            let mensaje = document.getElementById('mensaje').value.trim();
+
+            let alerta = document.getElementById('mensajeError');
+
+            if(nombre === "" || correo === "" || mensaje === ""){
+                alerta.style.display = "block";
+            }else{
+                alerta.style.display = "none";
+                alert("Formulario enviado correctamente");
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

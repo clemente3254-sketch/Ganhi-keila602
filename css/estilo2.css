@@ -1,0 +1,86 @@
+/* Reinicio básico */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top:120px; /* espacio para el menú fijo */
+    background-image:url("fondo.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* MENÚ */
+.header-blue{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#f78400;
+    padding:15px 20px;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+
+/* BUSCADOR */
+.search-container{
+    position:relative;
+    max-width:500px;
+    margin:0 auto 15px auto;
+}
+
+.search-input{
+    width:100%;
+    padding:12px 45px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+}
+
+.icon-search{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.icon-close{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    display:none;
+}
+
+/* MENÚ DE ENLACES */
+.nav-links{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    text-transform:uppercase;
+    font-weight:bold;
+    font-size:13px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#ffe0b2;
+}
+
+/* CONTENIDO */
+.contenido{
+    padding:30px;
+    text-align:center;
+}

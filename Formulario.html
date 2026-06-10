@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Formulario</title>
+
+  <link rel="stylesheet" href="css/estilo2.css" />
+  <link rel="icon" type="image/png" href="Tienda.jpeg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: url("https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop")
+        center/cover no-repeat;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 850px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border-left: 10px solid #b85c00;
+      margin: 20px auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #000;
+    }
+
+    .fila {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .grupo {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 18px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #999;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+      background: white;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #5a8f1f;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .checks {
+      margin-top: 20px;
+    }
+
+    .checks label {
+      font-size: 15px;
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .boton-contenedor {
+      margin-top: 30px;
+      text-align: right;
+    }
+
+    button {
+      background: #5d861f;
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 40px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #456715;
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 700px) {
+      .fila {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .boton-contenedor {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header-blue">
+    <div class="search-container">
+      <span class="icon-search">🔍</span>
+
+      <input
+        type="text"
+        id="mySearch"
+        class="search-input"
+        placeholder="Buscar..."
+      />
+
+      <span id="clearBtn" class="icon-close">✕</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="Pagina-principal.html">Página principal</a>
+      <a href="Formulario.html">Formulario</a>
+      <a href="index.html">TIENDA</a>
+    </nav>
+  </header>
+
+  <div class="contenedor">
+
+    <h1>Formulario</h1>
+
+    <form id="miFormulario">
+
+      <div class="fila">
+
+        <div class="grupo">
+          <label for="nombre">Nombre *</label>
+
+          <input
+            type="text"
+            id="nombre"
+            placeholder="Ingresa tu nombre"
+            required
+          />
+
+          <div class="error">Completa lo que falta</div>
+        </div>
+
+        <div class="grupo">
+          <label for="apellido">Apellidos *</label>
+
+          <input
+            type="text"
+            id="apellido"
+            placeholder="Ingresa tus apellidos"
+            required
+          />
+
+          <div class="error">Completa lo que falta</div>
+        </div>
+
+      </div>
+
+      <div class="fila">
+
+        <div class="grupo">
+          <label for="correo">Correo Electrónico *</label>
+
+          <input
+            type="email"
+            id="correo"
+            placeholder="ejemplo@gmail.com"
+            required
+          />
+
+          <div class="error">Correo inválido</div>
+        </div>
+
+      </div>
+
+      <div class="fila">
+
+        <div class="grupo">
+          <label for="telefono">Teléfono *</label>
+
+          <input
+            type="tel"
+            id="telefono"
+            placeholder="10 dígitos"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            required
+          />
+
+          <div class="error">Ingresa 10 dígitos</div>
+        </div>
+
+      </div>
+
+      <div class="fila">
+
+        <div class="grupo">
+
+          <label for="estado">Estado *</label>
+
+          <select id="estado" onchange="cambiarMunicipios()" required>
+
+            <option value="">Selecciona un estado</option>
+
+            <option value="Aguascalientes">Aguascalientes</option>
+            <option value="Baja California">Baja California</option>
+            <option value="Baja California Sur">Baja California Sur</option>
+            <option value="Campeche">Campeche</option>
+            <option value="Chiapas">Chiapas</option>
+            <option value="Chihuahua">Chihuahua</option>
+            <option value="Ciudad de México">Ciudad de México</option>
+            <option value="Coahuila">Coahuila</option>
+            <option value="Colima">Colima</option>
+            <option value="Durango">Durango</option>
+            <option value="Estado de México">Estado de México</option>
+            <option value="Guanajuato">Guanajuato</option>
+            <option value="Guerrero">Guerrero</option>
+            <option value="Hidalgo">Hidalgo</option>
+            <option value="Jalisco">Jalisco</option>
+            <option value="Michoacán">Michoacán</option>
+            <option value="Morelos">Morelos</option>
+            <option value="Nayarit">Nayarit</option>
+            <option value="Nuevo León">Nuevo León</option>
+            <option value="Oaxaca">Oaxaca</option>
+            <option value="Puebla">Puebla</option>
+            <option value="Querétaro">Querétaro</option>
+            <option value="Quintana Roo">Quintana Roo</option>
+            <option value="San Luis Potosí">San Luis Potosí</option>
+            <option value="Sinaloa">Sinaloa</option>
+            <option value="Sonora">Sonora</option>
+            <option value="Tabasco">Tabasco</option>
+            <option value="Tamaulipas">Tamaulipas</option>
+            <option value="Tlaxcala">Tlaxcala</option>
+            <option value="Veracruz">Veracruz</option>
+            <option value="Yucatán">Yucatán</option>
+            <option value="Zacatecas">Zacatecas</option>
+
+          </select>
+
+          <div class="error">Selecciona un estado</div>
+
+        </div>
+
+      </div>
+
+      <div class="fila">
+
+        <div class="grupo">
+
+          <label for="municipio">Municipio *</label>
+
+          <select id="municipio" disabled required>
+            <option value="">Selecciona primero un estado</option>
+          </select>
+
+          <div class="error">Selecciona un municipio</div>
+
+        </div>
+
+      </div>
+
+      <div class="fila">
+
+        <div class="grupo">
+
+          <label for="calle">Calle y número *</label>
+
+          <input
+            type="text"
+            id="calle"
+            placeholder="Calle y número"
+            required
+          />
+
+          <div class="error">Completa lo que falta</div>
+
+        </div>
+
+      </div>
+
+      <div class="fila">
+
+        <div class="grupo">
+
+          <label for="colonia">Colonia *</label>
+
+          <input
+            type="text"
+            id="colonia"
+            placeholder="Colonia"
+            required
+          />
+
+          <div class="error">Completa lo que falta</div>
+
+        </div>
+
+      </div>
+
+      <div class="checks">
+
+        <label>
+          <input type="checkbox" id="condiciones" />
+          HE LEÍDO Y ACEPTO LAS CONDICIONES DE USO.
+        </label>
+
+        <label>
+          <input type="checkbox" id="privacidad" />
+          HE LEÍDO Y ACEPTO LA POLÍTICA DE PRIVACIDAD.
+        </label>
+
+        <div class="error" id="errorChecks">
+          Debes aceptar las condiciones y privacidad
+        </div>
+
+        <div class="boton-contenedor">
+          <button type="submit">Guardar datos</button>
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <script>
+
+    const municipiosPorEstado = {
+
+      "Aguascalientes": ["Aguascalientes", "Jesús María", "Calvillo"],
+
+      "Baja California": ["Tijuana", "Mexicali", "Ensenada"],
+
+      "Baja California Sur": ["La Paz", "Los Cabos", "Loreto"],
+
+      "Campeche": ["Campeche", "Carmen", "Champotón"],
+
+      "Chiapas": ["Tuxtla Gutiérrez", "Tapachula", "Palenque"],
+
+      "Chihuahua": ["Chihuahua", "Juárez", "Delicias"],
+
+      "Ciudad de México": [
+        "Álvaro Obregón",
+        "Benito Juárez",
+        "Coyoacán",
+        "Iztapalapa",
+        "Tlalpan"
+      ],
+
+      "Coahuila": ["Saltillo", "Torreón", "Monclova"],
+
+      "Colima": ["Colima", "Manzanillo", "Tecomán"],
+
+      "Durango": ["Durango", "Lerdo", "Gómez Palacio"],
+
+      "Estado de México": [
+        "Toluca",
+        "Ecatepec",
+        "Naucalpan",
+        "Nezahualcóyotl"
+      ],
+
+      "Guanajuato": ["León", "Celaya", "Irapuato"],
+
+      "Guerrero": ["Acapulco", "Iguala", "Taxco"],
+
+      "Hidalgo": ["Pachuca", "Tulancingo", "Tula"],
+
+      "Jalisco": ["Guadalajara", "Zapopan", "Puerto Vallarta"],
+
+      "Michoacán": ["Morelia", "Uruapan", "Zamora"],
+
+      "Morelos": ["Cuernavaca", "Cuautla", "Jiutepec"],
+
+      "Nayarit": ["Tepic", "Compostela", "Bahía de Banderas"],
+
+      "Nuevo León": ["Monterrey", "Guadalupe", "Apodaca"],
+
+      "Oaxaca": ["Oaxaca de Juárez", "Salina Cruz", "Huajuapan"],
+
+      "Puebla": ["Puebla", "Tehuacán", "Atlixco"],
+
+      "Querétaro": ["Querétaro", "San Juan del Río", "Corregidora"],
+
+      "Quintana Roo": ["Cancún", "Playa del Carmen", "Tulum"],
+
+      "San Luis Potosí": ["San Luis Potosí", "Matehuala", "Rioverde"],
+
+      "Sinaloa": ["Culiacán", "Mazatlán", "Los Mochis"],
+
+      "Sonora": ["Hermosillo", "Nogales", "Guaymas"],
+
+      "Tabasco": ["Villahermosa", "Cárdenas", "Paraíso"],
+
+      "Tamaulipas": ["Reynosa", "Matamoros", "Tampico"],
+
+      "Tlaxcala": ["Tlaxcala", "Apizaco", "Huamantla"],
+
+      "Veracruz": ["Veracruz", "Xalapa", "Córdoba"],
+
+      "Yucatán": ["Mérida", "Valladolid", "Progreso"],
+
+      "Zacatecas": ["Zacatecas", "Fresnillo", "Guadalupe"]
+    };
+
+    function cambiarMunicipios() {
+
+      const estado = document.getElementById("estado").value;
+      const municipio = document.getElementById("municipio");
+
+      municipio.innerHTML = "";
+
+      if (estado === "") {
+
+        municipio.disabled = true;
+
+        municipio.innerHTML =
+          '<option value="">Selecciona primero un estado</option>';
+
+        return;
+      }
+
+      municipio.disabled = false;
+
+      municipio.innerHTML =
+        '<option value="">Selecciona un municipio</option>';
+
+      if (municipiosPorEstado[estado]) {
+
+        municipiosPorEstado[estado].forEach(function(muni) {
+
+          const option = document.createElement("option");
+
+          option.value = muni;
+          option.textContent = muni;
+
+          municipio.appendChild(option);
+        });
+      }
+    }
+
+    document
+      .getElementById("miFormulario")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        let valido = true;
+
+        const campos = [
+          "nombre",
+          "apellido",
+          "correo",
+          "telefono",
+          "estado",
+          "municipio",
+          "calle",
+          "colonia"
+        ];
+
+        campos.forEach(function(id) {
+
+          const campo = document.getElementById(id);
+
+          const error =
+            campo.parentElement.querySelector(".error");
+
+          if (campo.value.trim() === "") {
+
+            error.style.display = "block";
+            campo.style.borderColor = "red";
+            valido = false;
+
+          } else {
+
+            error.style.display = "none";
+            campo.style.borderColor = "#999";
+          }
+        });
+
+        const telefono =
+          document.getElementById("telefono");
+
+        if (!/^[0-9]{10}$/.test(telefono.value)) {
+
+          telefono.parentElement.querySelector(".error")
+            .style.display = "block";
+
+          telefono.style.borderColor = "red";
+
+          valido = false;
+        }
+
+        const condiciones =
+          document.getElementById("condiciones").checked;
+
+        const privacidad =
+          document.getElementById("privacidad").checked;
+
+        const errorChecks =
+          document.getElementById("errorChecks");
+
+        if (!condiciones || !privacidad) {
+
+          errorChecks.style.display = "block";
+          valido = false;
+
+        } else {
+
+          errorChecks.style.display = "none";
+        }
+
+        if (valido) {
+
+          alert("Formulario enviado correctamente");
+
+          window.location.href = "index.html";
+        }
+      });
+
+  </script>
+
+</body>
+</html>
